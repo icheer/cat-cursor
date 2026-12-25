@@ -7,13 +7,8 @@
     dachshund: "腊肠犬", hamster: "仓鼠", rabbit: "兔子",
   };
   const pointers = {
-    default: ["系统", '<path d="M6 3v17l5-5 4 7 3-2-4-7h6Z" stroke="#392644" stroke-width="2" fill="ivory"/>'],
-    dots: ["灰点", '<g fill="#514952"><circle cx="12" cy="12" r="10" opacity=".16"/><circle cx="12" cy="12" r="7" opacity=".25"/><circle cx="12" cy="12" r="5" opacity=".6"/></g>'],
-    laser: ["激光", '<g fill="#ff243f"><circle cx="12" cy="12" r="10" opacity=".16"/><circle cx="12" cy="12" r="6" opacity=".3"/><circle cx="12" cy="12" r="3"/></g>'],
-    arrow: ["箭头", '<path d="M6 3v17l5-5 4 7 3-2-4-7h6Z" fill="#392644"/>'],
-    ring: ["圆环", '<circle cx="12" cy="12" r="8" stroke="#392644" stroke-width="2.5" fill="none"/>'],
-    cross: ["十字", '<path d="M12 2v7m0 6v7M2 12h7m6 0h7" stroke="#392644" stroke-width="2.5"/>'],
-    yarn: ["毛线球", '<g stroke="#b9762a" stroke-width="1.5"><circle cx="12" cy="12" r="9" fill="#f7ad47"/><path d="M4 9q10 0 14 9M8 5q10 2 13 9M5 18l5-7m-2 9 6-7" fill="none"/></g>'],
+    default: "系统", dots: "灰点", laser: "激光", arrow: "箭头",
+    ring: "圆环", cross: "十字", yarn: "毛线球",
   };
   const states = {
     idle: "发呆中", walk: "散步中", run: "奔跑中", sit: "坐着", lieDown: "趴下了",
@@ -48,8 +43,20 @@
   for (const key of api.POINTER_STYLES) {
     const button = document.createElement("button");
     button.dataset.value = key;
-    const [label, drawing] = pointers[key];
-    button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${drawing}</svg>${label}`;
+    if (key === "default") {
+      button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v17l5-5 4 7 3-2-4-7h6Z" stroke="#392644" stroke-width="2" fill="ivory"/></svg>';
+    } else {
+      const preview = document.createElement("canvas");
+      preview.setAttribute("aria-hidden", "true");
+      preview.width = preview.height = 64;
+      const ctx = preview.getContext("2d");
+      ctx.scale(2, 2);
+      // Center the silhouette, accounting for the arrow tip and yarn tail.
+      const [x, y] = key === "arrow" ? [10, 7] : key === "yarn" ? [13, 16] : [16, 16];
+      api.drawPointer(ctx, key, x, y);
+      button.append(preview);
+    }
+    button.append(pointers[key]);
     $("#pointers").append(button);
   }
   $("#coat-list").textContent = api.COATS.join("、");
@@ -90,8 +97,8 @@
     $("#cursor-note").textContent = s.pointer === "default"
       ? "选择「系统」时始终显示系统指针，切换至其他样式后才可隐藏。"
       : "选择「保留」时，系统指针和自定义指针会同时显示。";
-    $("#tag").textContent = '<script src="black-cat-cursor-audio.js"></script>\n' +
-      '<script src="black-cat-cursor.js"\n' +
+    $("#tag").textContent = '<script defer src="black-cat-cursor-audio.js"></script>\n' +
+      '<script defer src="black-cat-cursor.js"\n' +
       Object.entries(values).map(([key, value]) => `  data-cat-${key}="${value}"`).join("\n") +
       '></script>';
   }

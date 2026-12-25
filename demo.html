@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cat Cursor · 鼠标小伙伴</title>
   <link rel="stylesheet" href="demo-assets/demo.css">
+  <script defer src="black-cat-cursor-audio.js"></script>
+  <script defer src="black-cat-cursor.js" data-cat-scale="1.5"></script>
+  <script defer src="demo-assets/portraits.js"></script>
+  <script defer src="demo-assets/playground.js"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -154,7 +158,7 @@
 
   <dialog id="embed" class="panel" aria-labelledby="embed-title" data-ui>
     <h2 id="embed-title">接入代码</h2>
-    <p>将两个 JS 文件放在网页同目录，把以下代码粘贴到 <code>&lt;/body&gt;</code> 前。如果不需要音效，可省略第一行。</p>
+    <p>将两个 JS 文件放在网页同目录，把以下代码粘贴到 <code>&lt;head&gt;</code> 里。不需要音效时可省略第一行。</p>
     <pre><code id="tag"></code></pre>
     <button class="dark" id="copy" aria-live="polite">复制代码</button>
     <details>
@@ -173,9 +177,5 @@
   <template id="dismiss">
     <button class="close" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
   </template>
-  <script src="black-cat-cursor-audio.js"></script>
-  <script src="black-cat-cursor.js" data-cat-scale="1.5"></script>
-  <script src="demo-assets/portraits.js"></script>
-  <script src="demo-assets/playground.js"></script>
 </body>
 </html>

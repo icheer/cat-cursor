@@ -2,7 +2,7 @@
 
 一只跟着鼠标跑的小黑猫。点一下鼠标，它会伸爪去拍。滚一下滚轮，它就翻个跟头。把鼠标放着不动，它会坐下，过一会儿蜷起来睡觉。
 
-![黑猫坐在像素草地上，底栏可以切换七种小动物和指针样式](demo-assets/preview.jpg)
+![黑猫眯着眼睛打招呼，前爪旁有一颗粉色毛线球，底栏可以切换伙伴和指针](demo-assets/preview.jpg)
 
 ## 本地试玩
 
@@ -16,23 +16,25 @@
 
 ## 在自己的页面里使用
 
-把 [black-cat-cursor.js](black-cat-cursor.js) 放到 HTML 文件旁边，在 `</body>` 前加一行。脚本会自动创建画布并启动动画。
+把 [black-cat-cursor.js](black-cat-cursor.js) 放到 HTML 文件旁边，在 `<head>` 里加一行。脚本会自动创建画布并启动动画。
 
 ```html
-<script src="./black-cat-cursor.js"></script>
+<script defer src="./black-cat-cursor.js"></script>
 ```
 
 想要音效，再复制 [black-cat-cursor-audio.js](black-cat-cursor-audio.js)。下面的例子用毛线球逗橘猫，保留互动音效，关掉呼噜声。
 
 ```html
-<script src="./black-cat-cursor-audio.js"></script>
-<script src="./black-cat-cursor.js"
+<script defer src="./black-cat-cursor-audio.js"></script>
+<script defer src="./black-cat-cursor.js"
   data-cat-coat="orange"
   data-cat-pointer="yarn"
   data-cat-sound="no-sleep"></script>
 ```
 
-也可以在演示页调好效果，点右上角的 **「接入代码」** 复制对应标签。两个文件都用普通 `<script>` 加载，以便共享音效数据。无需复制 `demo-assets/`。
+建议保留 `defer`。浏览器下载脚本时可以继续解析 HTML，等页面解析完成后再按标签顺序执行脚本。两个文件通过全局作用域共享音效数据，请使用普通 `<script>` 标签。
+
+也可以在演示页调好效果，点右上角的 **「接入代码」** 复制对应标签。无需复制 `demo-assets/`。
 
 ### 初始设置
 
@@ -50,7 +52,7 @@
 
 ### 运行时控制
 
-主脚本加载后，可以通过 `window.BlackCatCursor` 修改设置或监听动作。
+主脚本执行后，可以通过 `window.BlackCatCursor` 修改设置或监听动作。如果把下面的代码写在内联脚本中，请等到 `DOMContentLoaded` 事件触发后再运行。
 
 ```js
 const pet = window.BlackCatCursor;

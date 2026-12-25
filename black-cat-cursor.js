@@ -44,112 +44,150 @@
     pointer: ds.catPointer || "dots",
   };
 
-  /* --- pointer styles. Each is drawn at the exact pointer position, (x, y),
-         above the cat, so the cat never hides it. */
+  /* --- pointer styles. Draw in local coordinates so previews and the live
+         pointer share one design. The origin is the click point. */
+  function disc(ctx, radius, fill) {
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, 0, TAU);
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+
+  function stroke(ctx, color, width) {
+    ctx.lineWidth = width;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+  }
+
+  var ink = "#241e2c";
+  var rim = "#fffdf8";
+  // Gradients use the same local coordinates at every pointer position.
+  var light, wool;
   var POINTERS = {
-    dots: function (x, y) {
-      for (var d of [[7.5, 0.1], [6, 0.18], [4.5, 0.32]]) {
-        ctx.beginPath();
-        ctx.arc(x, y, d[0], 0, TAU);
-        ctx.fillStyle = "rgba(60,60,58," + d[1] + ")";
-        ctx.fill();
-      }
+    dots: function (ctx) {
+      disc(ctx, 8, "rgba(46,40,52,.15)");
+      disc(ctx, 5, "rgba(255,253,248,.86)");
+      disc(ctx, 3.5, "rgba(42,38,50,.84)");
     },
-    laser: function (x, y) {
-      for (var d of [[11, 0.14], [6, 0.4]]) {
-        ctx.beginPath();
-        ctx.arc(x, y, d[0], 0, TAU);
-        ctx.fillStyle = "rgba(255,45,45," + d[1] + ")";
-        ctx.fill();
+    laser: function (ctx) {
+      // Tight white-hot center, then a soft bloom with no hard outer edge.
+      if (!light) {
+        light = ctx.createRadialGradient(0, 0, 0, 0, 0, 15);
+        light.addColorStop(0, "#fffef8");
+        light.addColorStop(.08, "#fff4d9");
+        light.addColorStop(.16, "#ff5241");
+        light.addColorStop(.23, "#ff1028");
+        light.addColorStop(.30, "rgba(240,0,36,.88)");
+        light.addColorStop(.44, "rgba(255,12,30,.46)");
+        light.addColorStop(.68, "rgba(255,20,24,.17)");
+        light.addColorStop(1, "rgba(255,20,24,0)");
       }
-      ctx.beginPath();
-      ctx.arc(x, y, 2.6, 0, TAU);
-      ctx.fillStyle = "#ff1f1f";
-      ctx.fill();
+      disc(ctx, 15, light);
     },
-    arrow: function (x, y) {
-      var s = 1.25;
+    arrow: function (ctx) {
       ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.lineTo(x, y + 13 * s);
-      ctx.lineTo(x + 3.1 * s, y + 10.1 * s);
-      ctx.lineTo(x + 5.3 * s, y + 14.6 * s);
-      ctx.lineTo(x + 7.3 * s, y + 13.7 * s);
-      ctx.lineTo(x + 5.2 * s, y + 9.3 * s);
-      ctx.lineTo(x + 9.4 * s, y + 9.3 * s);
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, 16);
+      ctx.lineTo(4.2, 12);
+      ctx.lineTo(7.2, 18.5);
+      ctx.lineTo(10.2, 17.1);
+      ctx.lineTo(7.2, 10.8);
+      ctx.lineTo(13, 10.8);
       ctx.closePath();
-      ctx.lineJoin = "round";
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = "#fff";
-      ctx.stroke();
-      ctx.fillStyle = "#111";
+      stroke(ctx, rim, 2.6);
+      ctx.fillStyle = ink;
       ctx.fill();
     },
-    ring: function (x, y) {
+    ring: function (ctx) {
       ctx.beginPath();
-      ctx.arc(x, y, 8, 0, TAU);
-      ctx.lineWidth = 4.5;
-      ctx.strokeStyle = "#fff";
-      ctx.stroke();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = "#111";
-      ctx.stroke();
+      ctx.arc(0, 0, 8, 0, TAU);
+      stroke(ctx, rim, 4);
+      stroke(ctx, ink, 2);
     },
-    cross: function (x, y) {
-      var g = 4;
-      var l = 11;
+    cross: function (ctx) {
       ctx.beginPath();
-      ctx.moveTo(x - l, y);
-      ctx.lineTo(x - g, y);
-      ctx.moveTo(x + g, y);
-      ctx.lineTo(x + l, y);
-      ctx.moveTo(x, y - l);
-      ctx.lineTo(x, y - g);
-      ctx.moveTo(x, y + g);
-      ctx.lineTo(x, y + l);
-      ctx.lineCap = "round";
-      ctx.lineWidth = 4.5;
-      ctx.strokeStyle = "#fff";
-      ctx.stroke();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = "#111";
-      ctx.stroke();
+      ctx.moveTo(-10, 0);
+      ctx.lineTo(-4, 0);
+      ctx.moveTo(4, 0);
+      ctx.lineTo(10, 0);
+      ctx.moveTo(0, -10);
+      ctx.lineTo(0, -4);
+      ctx.moveTo(0, 4);
+      ctx.lineTo(0, 10);
+      stroke(ctx, rim, 4);
+      stroke(ctx, ink, 2);
     },
-    yarn: function (x, y) {
-      var r = 7.5;
+    yarn: function (ctx) {
+      // A short loose end and three bundles of strands wrapping around the ball.
+      disc(ctx, 10.6, rim);
       ctx.beginPath();
-      ctx.arc(x, y, r, 0, TAU);
-      ctx.fillStyle = "#e8a33a";
-      ctx.fill();
-      ctx.save();
+      ctx.moveTo(4, 6);
+      ctx.bezierCurveTo(10, 14, 11, 3, 15, 7);
+      stroke(ctx, rim, 4.5);
+      stroke(ctx, "#a02251", 2.2);
+
+      if (!wool) {
+        wool = ctx.createRadialGradient(-3, -4, 1, 0, 0, 10);
+        wool.addColorStop(0, "#ffc3bb");
+        wool.addColorStop(.55, "#ff819c");
+        wool.addColorStop(1, "#ed4571");
+      }
+      disc(ctx, 9, wool);
       ctx.clip();
-      ctx.lineWidth = 1.3;
-      ctx.strokeStyle = "#b9762a";
-      for (var o of [-0.5, 0.45, 1.3]) {
-        ctx.beginPath();
-        ctx.arc(x, y - 2.2 * r + o * r, 2.6 * r, 1.2, 1.94);
-        ctx.stroke();
-      }
-      for (var o of [-0.45, 0.5]) {
-        ctx.beginPath();
-        ctx.arc(x - 2.2 * r + o * r, y, 2.6 * r, -0.38, 0.38);
-        ctx.stroke();
-      }
-      ctx.restore();
       ctx.beginPath();
-      ctx.arc(x, y, r, 0, TAU);
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = "#fff";
-      ctx.stroke();
+      ctx.moveTo(-11, 3);
+      ctx.quadraticCurveTo(-5, -9, 6, -8);
+      ctx.moveTo(-11, 8);
+      ctx.quadraticCurveTo(-6, -6, 11, -6);
+      ctx.moveTo(-9, 12);
+      ctx.quadraticCurveTo(-6, -2, 11, -3);
+      ctx.moveTo(-6, 12);
+      ctx.quadraticCurveTo(-4, 2, 11, 0);
+      stroke(ctx, "#a52854", 1.2);
+
+      ctx.beginPath();
+      ctx.moveTo(-11, -6);
+      ctx.bezierCurveTo(1, -6, 8, 2, 8, 10);
+      ctx.lineTo(2, 11);
+      ctx.quadraticCurveTo(0, 1, -11, 0);
+      ctx.fillStyle = wool;
+      ctx.fill();
+      stroke(ctx, "#982044", 1.3);
+      ctx.beginPath();
+      ctx.moveTo(-10, -3);
+      ctx.quadraticCurveTo(3, -2, 5, 10);
+      stroke(ctx, "#b22d56", 1.2);
+      ctx.beginPath();
+      ctx.moveTo(-6, -4.5);
+      ctx.quadraticCurveTo(-3, -4, -.5, -2.5);
+      ctx.moveTo(-6.5, -1.3);
+      ctx.quadraticCurveTo(-5, -1, -3, 0);
+      stroke(ctx, "#ffddd0", 1);
+      ctx.beginPath();
+      ctx.arc(0, 0, 9, 0, TAU);
+      stroke(ctx, "#821f48", 2.4);
     },
   };
+
+  function hasDrawing(name) {
+    return Object.prototype.hasOwnProperty.call(POINTERS, name);
+  }
+
+  function drawPointer(ctx, name, x, y) {
+    if (!hasDrawing(name)) return;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.lineCap = ctx.lineJoin = "round";
+    POINTERS[name](ctx);
+    ctx.restore();
+  }
   var savedPointer = "";
   try {
     savedPointer = localStorage.getItem("cat-cursor-pointer") || "";
   } catch {}
   // "default" draws nothing and leaves the operating system's own pointer in place
   var isStyle = function (name) {
-    return name === "default" || !!POINTERS[name];
+    return name === "default" || hasDrawing(name);
   };
   // a style the visitor picked earlier wins over the page's default
   opt.pointer = isStyle(savedPointer) ? savedPointer : isStyle(opt.pointer) ? opt.pointer : "dots";
@@ -354,7 +392,7 @@ const A="cat-cursor-sound",e={},a={},c={};let h=!0,p=null,T=null,R=-1e9;try{h=lo
       else ripple(r);
     }
     Rig.draw(ctx, c.pose, { x: c.x, y: c.y, scale: c.scale, view: [0, 0, W, H] });
-    if (pointer && opt.pointer !== "default") POINTERS[opt.pointer](pointer.x, pointer.y);
+    if (pointer && opt.pointer !== "default") drawPointer(ctx, opt.pointer, pointer.x, pointer.y);
   };
   raf = requestAnimationFrame(frame);
 
@@ -366,6 +404,7 @@ const A="cat-cursor-sound",e={},a={},c={};let h=!0,p=null,T=null,R=-1e9;try{h=lo
   window.BlackCatCursor = {
     cat: cat,
     canvas: canvas,
+    drawPointer: drawPointer,
     POINTER_STYLES: ["default"].concat(Object.keys(POINTERS)),
     COATS: Object.keys(Rig.COATS),
     setPointer: function (name) {
