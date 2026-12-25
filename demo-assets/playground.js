@@ -2,19 +2,51 @@
   const api = window.BlackCatCursor;
   const cat = api.cat;
   const $ = selector => document.querySelector(selector);
-  const names = {
+  const en = document.documentElement.lang === "en";
+  const names = en ? Object.fromEntries(
+    api.COATS.map(coat => [coat, window.CatRig.COATS[coat].label])
+  ) : {
     black: "黑猫", orange: "橘猫", dog: "小狗", pug: "巴哥犬",
     dachshund: "腊肠犬", hamster: "仓鼠", rabbit: "兔子",
   };
-  const pointers = {
+  const shortNames = en ? {
+    black: "Black cat", orange: "Orange cat", dog: "Dog", hamster: "Hamster", rabbit: "Rabbit",
+  } : {};
+  const pointers = en ? {
+    default: "System", dots: "Dots", laser: "Laser", arrow: "Arrow",
+    ring: "Ring", cross: "Cross", yarn: "Yarn",
+  } : {
     default: "系统", dots: "灰点", laser: "激光", arrow: "箭头",
     ring: "圆环", cross: "十字", yarn: "毛线球",
   };
-  const states = {
+  const states = en ? {
+    idle: "Idling", walk: "Walking", run: "Running", sit: "Sitting", lieDown: "Lying down",
+    sleep: "Sleeping", wake: "Waking up", pawLeft: "Left paw", pawRight: "Right paw",
+    pawBoth: "Both paws", stretch: "Stretching", meow: "Saying hi", roll: "Rolling",
+    purr360: "Spinning", spinFall: "Tripped", loading: "Getting ready",
+  } : {
     idle: "发呆中", walk: "散步中", run: "奔跑中", sit: "坐着", lieDown: "趴下了",
     sleep: "睡觉中", wake: "睡醒了", pawLeft: "拍左爪", pawRight: "拍右爪",
     pawBoth: "拍双爪", stretch: "伸懒腰", meow: "打招呼", roll: "翻滚中",
     purr360: "转圈中", spinFall: "摔倒了", loading: "准备中",
+  };
+  const paws = en
+    ? { left: "Left paw", right: "Right paw", both: "Both paws" }
+    : { left: "左爪", right: "右爪", both: "双爪" };
+  const messages = en ? {
+    speak: "Speak", mute: "Mute", unmute: "Unmute",
+    copied: "Copied!", copyManually: "Code selected. Copy it manually.",
+    system: "Choose a custom pointer before hiding the system cursor.",
+    keep: "Choose Keep to show both the system cursor and the custom pointer.",
+    desktop: name => `Move your mouse and the ${name.toLowerCase()} will follow`,
+    touch: name => `Tap or drag to lead the ${name.toLowerCase()}`,
+  } : {
+    speak: "叫一声", mute: "静音", unmute: "开启音效",
+    copied: "已复制", copyManually: "代码已选中，请手动复制",
+    system: "选择「系统」时始终显示系统指针，切换至其他样式后才可隐藏。",
+    keep: "选择「保留」时，系统指针和自定义指针会同时显示。",
+    desktop: name => `移动鼠标，让${name}跟着你`,
+    touch: name => `轻触或滑动屏幕，让${name}跟着你`,
   };
   const history = [];
   function record(action) {
@@ -28,13 +60,16 @@
   }
   showState(cat.state);
   cat.on("state", event => showState(event.state));
-  cat.on("hit", event => record(({left: "左爪", right: "右爪", both: "双爪"})[event.side]));
-  cat.on("meow", () => record("叫一声"));
+  cat.on("hit", event => record(paws[event.side]));
+  cat.on("meow", () => record(messages.speak));
 
   for (const coat of api.COATS) {
     const button = document.createElement("button");
     button.dataset.value = coat;
-    button.innerHTML = `<span class="portrait">${portraits[coat]}</span>${names[coat]}`;
+    button.title = names[coat];
+    button.setAttribute("aria-label", names[coat]);
+    button.innerHTML = `<span class="portrait">${portraits[coat]}</span>`;
+    button.append(shortNames[coat] || names[coat]);
     $("#coats").append(button);
   }
   for (const key of ["pointer", "settings"]) {
@@ -59,8 +94,8 @@
     button.append(pointers[key]);
     $("#pointers").append(button);
   }
-  $("#coat-list").textContent = api.COATS.join("、");
-  $("#pointer-list").textContent = api.POINTER_STYLES.join("、");
+  $("#coat-list").textContent = api.COATS.join(en ? ", " : "、");
+  $("#pointer-list").textContent = api.POINTER_STYLES.join(en ? ", " : "、");
 
   // Only the demo starts enlarged. Reset and the generated tag use actual plugin values.
   const compact = matchMedia("(max-height: 670px), (max-width: 560px)");
@@ -88,15 +123,15 @@
     }
     $("#name").textContent = names[s.coat];
     $(".status .portrait").innerHTML = portraits[s.coat];
-    $("#buddy").textContent = s.coat === "black" ? "小黑猫" : names[s.coat];
+    const buddy = !en && s.coat === "black" ? "小黑猫" : names[s.coat];
+    $(".intro .desktop").textContent = messages.desktop(buddy);
+    $(".intro .touch").textContent = messages.touch(buddy);
     const muted = s.sound === "off";
     if (!muted) soundBeforeMute = s.sound;
     $("#mute").setAttribute("aria-pressed", !muted);
-    $("#mute").title = muted ? "开启音效" : "静音";
+    $("#mute").title = muted ? messages.unmute : messages.mute;
     $("#mute use").setAttribute("href", muted ? "#muted" : "#volume");
-    $("#cursor-note").textContent = s.pointer === "default"
-      ? "选择「系统」时始终显示系统指针，切换至其他样式后才可隐藏。"
-      : "选择「保留」时，系统指针和自定义指针会同时显示。";
+    $("#cursor-note").textContent = s.pointer === "default" ? messages.system : messages.keep;
     $("#tag").textContent = '<script defer src="black-cat-cursor-audio.js"></script>\n' +
       '<script defer src="black-cat-cursor.js"\n' +
       Object.entries(values).map(([key, value]) => `  data-cat-${key}="${value}"`).join("\n") +
@@ -131,6 +166,7 @@
   };
   // The plugin starts decoding on the first user gesture. A fast click can beat it.
   let firstCall = true;
+  $('[data-act="meow"]').title = messages.speak;
   $('[data-act="meow"]').onclick = () => {
     if (firstCall && api.settings().sound !== "off") {
       firstCall = false;
@@ -156,6 +192,7 @@
     };
   }
 
+  const copyLabel = $("#copy").textContent;
   for (const dialog of document.querySelectorAll("dialog")) {
     dialog.prepend($("#dismiss").content.cloneNode(true));
     dialog.querySelector(".close").onclick = () => dialog.close();
@@ -166,7 +203,7 @@
           event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
     });
     $(`[data-open="${dialog.id}"]`).onclick = () => {
-      $("#copy").textContent = "复制代码";
+      $("#copy").textContent = copyLabel;
       dialog.showModal();
     };
   }
@@ -184,7 +221,7 @@
       try { copied = document.execCommand("copy"); } catch {}
       if (copied) selection.removeAllRanges();
     }
-    $("#copy").textContent = copied ? "已复制" : "代码已选中，请手动复制";
+    $("#copy").textContent = copied ? messages.copied : messages.copyManually;
   };
 
   // Keep button clicks out of the animation's window listeners.

@@ -10,11 +10,11 @@ A little black cat chases your cursor. Click and it takes a swipe. Scroll and it
 
 Download the whole repository and double-click [demo.html](demo.html) to play offline. You don't need to install anything or start a server.
 
-The demo controls are in Chinese. Here's what to try first.
+The demo opens in Simplified Chinese if your browser’s preferred language is Chinese. Otherwise, it opens in English.
 
-- **Pick a pet.** Click a portrait in the bottom toolbar, then click **叫一声** to hear your pet.
-- **Try a trick.** Wiggle the mouse gently from side to side to make your pet spin. Move too fast and it might trip. Open **玩法** (How to play) in the top right to see its recent moves.
-- **Customize the chase.** Open **指针** (Pointer) to switch to a laser dot or a ball of yarn. Under **设置** (Settings), you can resize your pet or turn off just the purring while it sleeps.
+- **Pick a pet.** Click a portrait in the bottom toolbar, then click **Speak** to hear your pet.
+- **Try a trick.** Wiggle the mouse gently from side to side to make your pet spin. Move too fast and it might trip. Open **How to play** in the top right to see its recent moves.
+- **Customize the chase.** Open **Pointer** to switch to a laser dot or a ball of yarn. Under **Settings**, you can resize your pet or turn off just the purring while it sleeps.
 
 On a phone, tap the grass to make your pet swipe or drag your finger to take it for a walk. The demo page provides touch controls and the toolbar. The standalone script responds only to mouse and scroll wheel input.
 
@@ -38,7 +38,7 @@ For sound effects, copy [black-cat-cursor-audio.js](black-cat-cursor-audio.js) t
 
 Keep `defer` so the browser can download the scripts while it parses the HTML and run them in order once parsing finishes. Use classic `<script>` tags because the two files share audio data through the global scope.
 
-You can also configure your pet in the demo and click **接入代码** (Embed code) in the top right to copy the script tags. You can skip the `demo-assets/` folder.
+You can also configure your pet in the demo and click **Embed code** in the top right to copy the script tags. You can skip the `demo-assets/` folder.
 
 ### Initial settings
 

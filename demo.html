@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cat Cursor · 鼠标小伙伴</title>
+  <title data-en="Cat Cursor · Your mouse companion">Cat Cursor · 鼠标小伙伴</title>
   <link rel="stylesheet" href="demo-assets/demo.css">
   <script defer src="black-cat-cursor-audio.js"></script>
   <script defer src="black-cat-cursor.js" data-cat-scale="1.5"></script>
@@ -58,15 +58,15 @@
       <strong id="name"></strong>
       <span id="state"></span>
     </div>
-    <nav aria-label="演示工具" data-ui>
-      <button class="panel" id="mute" aria-label="音效">
+    <nav aria-label="演示工具" data-en-label="Demo controls" data-ui>
+      <button class="panel" id="mute" aria-label="音效" data-en-label="Sound effects">
         <svg class="icon" aria-hidden="true"><use href="#volume"/></svg>
       </button>
-      <button class="panel" data-open="guide" aria-label="玩法">
-        <svg class="icon" aria-hidden="true"><use href="#gamepad"/></svg><span>玩法</span>
+      <button class="panel" data-open="guide" aria-label="玩法" data-en-label="How to play">
+        <svg class="icon" aria-hidden="true"><use href="#gamepad"/></svg><span data-en="How to play">玩法</span>
       </button>
-      <button class="panel dark" data-open="embed" aria-label="接入代码">
-        <svg class="icon" aria-hidden="true"><use href="#brackets"/></svg><span>接入代码</span>
+      <button class="panel dark" data-open="embed" aria-label="接入代码" data-en-label="Embed code">
+        <svg class="icon" aria-hidden="true"><use href="#brackets"/></svg><span data-en="Embed code">接入代码</span>
       </button>
     </nav>
   </header>
@@ -80,102 +80,113 @@
         <svg class="heart" aria-hidden="true"><use href="#heart"/></svg>
         <svg class="star right" aria-hidden="true"><use href="#star"/></svg>
       </h1>
-      <p><span class="desktop">移动鼠标</span><span class="touch">轻触或滑动屏幕</span>，让<span id="buddy"></span>跟着你</p>
+      <p><span class="desktop"></span><span class="touch"></span></p>
     </div>
   </main>
 
   <footer>
     <div class="panel dock" data-ui>
-      <div id="coats" data-key="coat" role="group" aria-label="选择伙伴"></div>
+      <div id="coats" data-key="coat" role="group" aria-label="选择伙伴" data-en-label="Choose a pet"></div>
       <div class="tools">
-        <button data-act="meow" title="叫一声">
+        <button data-act="meow">
           <svg class="portrait" viewBox="0 0 18 18" aria-hidden="true">
             <path fill="currentColor" d="M2 1h14v1h1v1h1v9h-1v1h-1v1h-7v1H8v1H7v1H4v-3H2v-1H1v-1H0V3h1V2h1Z"/>
             <path fill="#fff5e8" d="M2 2h14v1h1v8h-1v1H8v1H7v1H6v1H5v-3H2v-1H1V3h1Z"/>
             <use href="#heart" x="4" y="3" width="10" height="9"/>
-          </svg>叫一声
+          </svg><span data-en="Speak">叫一声</span>
         </button>
-        <button data-open="pointer"><span class="portrait"></span>指针</button>
-        <button data-open="settings"><span class="portrait"></span>设置</button>
+        <button data-open="pointer"><span class="portrait"></span><span data-en="Pointer">指针</span></button>
+        <button data-open="settings"><span class="portrait"></span><span data-en="Settings">设置</span></button>
       </div>
     </div>
     <ul class="tips desktop">
-      <li><svg class="icon"><use href="#mouse"/></svg>点击拍爪</li>
-      <li><svg class="icon"><use href="#wheel"/></svg>滚轮翻滚</li>
-      <li><svg class="icon"><use href="#shake"/></svg>晃动转圈</li>
-      <li><svg class="icon"><use href="#moon"/></svg>静止入睡</li>
+      <li><svg class="icon"><use href="#mouse"/></svg><span data-en="Click to swipe">点击拍爪</span></li>
+      <li><svg class="icon"><use href="#wheel"/></svg><span data-en="Scroll to roll">滚轮翻滚</span></li>
+      <li><svg class="icon"><use href="#shake"/></svg><span data-en="Wiggle to spin">晃动转圈</span></li>
+      <li><svg class="icon"><use href="#moon"/></svg><span data-en="Stay still to nap">静止入睡</span></li>
     </ul>
   </footer>
 
   <dialog id="guide" class="panel" aria-labelledby="guide-title" data-ui>
-    <h2 id="guide-title">和小伙伴一起玩</h2>
+    <h2 id="guide-title" data-en="How to play">和小伙伴一起玩</h2>
     <dl>
-      <dt>移动鼠标</dt><dd>近处走，远处跑。停下后坐一会儿，再趴下睡觉。</dd>
-      <dt>点击鼠标</dt><dd>左键拍左爪，右键或 Ctrl + 左键拍右爪，中键拍双爪。</dd>
-      <dt>滚动滚轮</dt><dd>翻个跟头，持续滚动就能连翻。</dd>
-      <dt>来回晃动</dt><dd>轻晃会转圈，甩得太快会摔倒。</dd>
-      <dt>触摸屏幕</dt><dd>在这张演示页上，轻点可以拍爪，拖动可以带它散步。</dd>
+      <dt data-en="Move">移动鼠标</dt><dd data-en="Your pet walks when the pointer is close and runs to catch up. Stop moving and it sits down, then falls asleep.">近处走，远处跑。停下后坐一会儿，再趴下睡觉。</dd>
+      <dt data-en="Click">点击鼠标</dt><dd data-en="Left-click for the left paw, right-click or Ctrl + click for the right paw, and middle-click for both.">左键拍左爪，右键或 Ctrl + 左键拍右爪，中键拍双爪。</dd>
+      <dt data-en="Scroll">滚动滚轮</dt><dd data-en="Scroll to do a somersault. Keep scrolling for more.">翻个跟头，持续滚动就能连翻。</dd>
+      <dt data-en="Wiggle">来回晃动</dt><dd data-en="Wiggle the mouse gently to make your pet spin. Too fast and it trips!">轻晃会转圈，甩得太快会摔倒。</dd>
+      <dt data-en="Touch">触摸屏幕</dt><dd data-en="In this demo, tap to swipe a paw or drag to take your pet for a walk.">在这张演示页上，轻点可以拍爪，拖动可以带它散步。</dd>
     </dl>
-    <p class="note">最近的动作</p>
+    <p class="note" data-en="Recent moves">最近的动作</p>
     <div id="log"></div>
     <div class="actions">
-      <button data-act="roll">翻跟头</button>
-      <button data-act="purr360">转个圈</button>
+      <button data-act="roll" data-en="Roll">翻跟头</button>
+      <button data-act="purr360" data-en="Spin">转个圈</button>
     </div>
   </dialog>
 
   <dialog id="pointer" class="panel" aria-labelledby="pointer-title" data-ui>
-    <h2 id="pointer-title">指针样式</h2>
+    <h2 id="pointer-title" data-en="Pointer style">指针样式</h2>
     <div id="pointers" data-key="pointer" class="choices"></div>
-    <h3>系统指针</h3>
+    <h3 data-en="System cursor">系统指针</h3>
     <div data-key="cursor" class="choices">
-      <button data-value="hide">隐藏</button>
-      <button data-value="keep">保留</button>
+      <button data-value="hide" data-en="Hide">隐藏</button>
+      <button data-value="keep" data-en="Keep">保留</button>
     </div>
     <p class="note" id="cursor-note"></p>
   </dialog>
 
   <dialog id="settings" class="panel" aria-labelledby="settings-title" data-ui>
-    <h2 id="settings-title">伙伴设置</h2>
-    <h3>伙伴大小</h3>
+    <h2 id="settings-title" data-en="Pet settings">伙伴设置</h2>
+    <h3 data-en="Pet size">伙伴大小</h3>
     <div data-key="scale" class="choices">
       <button data-value="0.75">0.75×</button>
       <button data-value="1">1×</button>
       <button data-value="1.5">1.5×</button>
       <button data-value="2">2×</button>
     </div>
-    <h3>互动音效</h3>
+    <h3 data-en="Sound effects">互动音效</h3>
     <div data-key="sound" class="choices">
-      <button data-value="on">全部开启</button>
-      <button data-value="no-sleep">关闭呼噜声</button>
-      <button data-value="off">静音</button>
+      <button data-value="on" data-en="All sounds">全部开启</button>
+      <button data-value="no-sleep" data-en="No purring">关闭呼噜声</button>
+      <button data-value="off" data-en="Mute">静音</button>
     </div>
-    <p class="note">浏览器会记住上次选择的指针样式和音效。</p>
+    <p class="note" data-en="Your browser remembers your pointer style and sound settings.">浏览器会记住上次选择的指针样式和音效。</p>
     <div class="actions">
-      <button data-act="reset">恢复插件默认值</button>
+      <button data-act="reset" data-en="Reset to defaults">恢复插件默认值</button>
     </div>
   </dialog>
 
   <dialog id="embed" class="panel" aria-labelledby="embed-title" data-ui>
-    <h2 id="embed-title">接入代码</h2>
-    <p>将两个 JS 文件放在网页同目录，把以下代码粘贴到 <code>&lt;head&gt;</code> 里。不需要音效时可省略第一行。</p>
+    <h2 id="embed-title" data-en="Embed code">接入代码</h2>
+    <p><span data-en="Place both JS files next to your HTML file and paste this code into ">将两个 JS 文件放在网页同目录，把以下代码粘贴到 </span><code>&lt;head&gt;</code><span data-en=". Skip the first line if you don’t need sound."> 里。不需要音效时可省略第一行。</span></p>
     <pre><code id="tag"></code></pre>
-    <button class="dark" id="copy" aria-live="polite">复制代码</button>
+    <button class="dark" id="copy" aria-live="polite" data-en="Copy code">复制代码</button>
     <details>
-      <summary>参数与默认值</summary>
-      <p>主脚本加载时读取这些属性。浏览器中已保存的指针样式和音效设置会优先使用。</p>
+      <summary data-en="Options and defaults">参数与默认值</summary>
+      <p data-en="The main script reads these attributes when it loads. Saved pointer and sound settings take priority.">主脚本加载时读取这些属性。浏览器中已保存的指针样式和音效设置会优先使用。</p>
       <dl>
-        <dt>data-cat-cursor</dt><dd>系统指针默认隐藏（hide），keep 可保留。</dd>
-        <dt>data-cat-pointer</dt><dd>指针默认 dots，可选 <span id="pointer-list"></span>。</dd>
-        <dt>data-cat-coat</dt><dd>伙伴默认 black，可选 <span id="coat-list"></span>。</dd>
-        <dt>data-cat-scale</dt><dd>缩放倍数为正数，插件默认 1。</dd>
-        <dt>data-cat-sound</dt><dd>默认 on，no-sleep 关闭呼噜声，off 静音。</dd>
+        <dt>data-cat-cursor</dt><dd data-en="Use hide (default) to hide the system cursor or keep to show it alongside the custom pointer.">系统指针默认隐藏（hide），keep 可保留。</dd>
+        <dt>data-cat-pointer</dt><dd><span data-en="Defaults to dots. Choose from ">指针默认 dots，可选 </span><span id="pointer-list"></span><span data-en=".">。</span></dd>
+        <dt>data-cat-coat</dt><dd><span data-en="Defaults to black. Choose from ">伙伴默认 black，可选 </span><span id="coat-list"></span><span data-en=".">。</span></dd>
+        <dt>data-cat-scale</dt><dd data-en="Any positive number. Defaults to 1.">缩放倍数为正数，插件默认 1。</dd>
+        <dt>data-cat-sound</dt><dd data-en="Use on (default) for all sounds, no-sleep to mute purring, or off to mute everything.">默认 on，no-sleep 关闭呼噜声，off 静音。</dd>
       </dl>
     </details>
-    <p class="note">原动画与音效来自 <a href="https://cat-cursor-xi.vercel.app/" target="_blank" rel="noopener">@bitan_builds</a>，使用前请确认授权。</p>
+    <p class="note"><span data-en="Original animation and sound by ">原动画与音效来自 </span><a href="https://cat-cursor-xi.vercel.app/" target="_blank" rel="noopener">@bitan_builds</a><span data-en=". Check with the creator before use.">，使用前请确认授权。</span></p>
   </dialog>
   <template id="dismiss">
     <button class="close" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
   </template>
+  <script>
+    const language = navigator.language || navigator.languages?.[0] || "en";
+    if (!/^zh(?:-|$)/i.test(language)) {
+      document.documentElement.lang = "en";
+      document.querySelector("#dismiss").content.querySelector("button").setAttribute("aria-label", "Close");
+      for (const el of document.querySelectorAll("[data-en]")) el.textContent = el.dataset.en;
+      for (const el of document.querySelectorAll("[data-en-label]")) {
+        el.setAttribute("aria-label", el.dataset.enLabel);
+      }
+    }
+  </script>
 </body>
 </html>
