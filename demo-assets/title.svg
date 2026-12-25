@@ -1,0 +1,28 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 101 17">
+  <defs>
+    <path id="C" d="M2 0H8V1H9V2H10V4H7V3H6V2H4V3H3V9H4V10H6V9H7V8H10V10H9V11H8V12H2V11H1V10H0V2H1V1H2Z"/>
+    <g id="letters" fill-rule="evenodd">
+      <use href="#C"/>
+      <path transform="translate(12)" d="M1 3H8V4H9V12H1V11H0V7H1V6H6V5H1Z M3 8V10H6V8Z"/>
+      <path transform="translate(23)" d="M2 1H5V3H8V5H5V10H8V12H3V11H2V5H0V3H2Z"/>
+      <use href="#C" x="38"/>
+      <path transform="translate(50)" d="M0 3H3V10H6V3H9V12H2V11H1V10H0Z"/>
+      <path id="r" transform="translate(61)" d="M0 3H3V4H4V3H7V6H4V7H3V12H0Z"/>
+      <path transform="translate(70)" d="M1 3H8V5H3V6H7V7H8V11H7V12H0V10H5V9H1V8H0V4H1Z"/>
+      <path transform="translate(80)" d="M1 3H8V4H9V11H8V12H1V11H0V4H1ZM3 5V10H6V5Z"/>
+      <use href="#r" x="30"/>
+    </g>
+    <linearGradient id="cream" x2="0" y2="1">
+      <stop offset=".83" stop-color="#fff9df"/>
+      <stop offset=".83" stop-color="#ffe2be"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(1.5 1.5)">
+    <g stroke="#392644" stroke-width="2.5" fill="#392644">
+      <use href="#letters" y="1.6"/>
+      <use href="#letters"/>
+    </g>
+    <use href="#letters" fill="#ba6886" y=".82"/>
+    <use href="#letters" fill="url(#cream)"/>
+  </g>
+</svg>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cat Cursor · 鼠标小伙伴</title>
+  <link rel="stylesheet" href="demo-assets/demo.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="volume" viewBox="0 0 24 24">
+      <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
+      <path d="M16 8q3.5 4 0 8m3-11q6 7 0 14"/>
+    </symbol>
+    <symbol id="muted" viewBox="0 0 24 24">
+      <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
+      <path d="m16 10 5 5m-5 0 5-5"/>
+    </symbol>
+    <symbol id="gamepad" viewBox="0 0 24 24">
+      <path d="M7 5h10c3 0 4 3.5 5 11 .5 4-2.8 5-5 2l-2-2H9l-2 2c-2.2 3-5.5 2-5-2C3 8.5 4 5 7 5Z"/>
+      <path d="M5.5 10.5h5M8 8v5m7-2h.1m2.9-2h.1"/>
+    </symbol>
+    <symbol id="brackets" viewBox="0 0 24 24">
+      <path d="m6.5 7-5 5 5 5m11-10 5 5-5 5M14 4l-4 16"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="heart" viewBox="0 0 13 12">
+      <path fill="#392644" d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1Z"/>
+      <path fill="#ff7296" d="M2 1h3v1h1v1h1V2h1V1h3v1h1v4h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V2h1Z"/>
+      <path fill="#d74472" d="M11 3h1v3h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9h2V8h1V7h1V6h1V5h1Z"/>
+      <path fill="#fff4dc" d="M2 3h1V2h2v1H4v1H3v1H2Z"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 10 10">
+      <path fill="currentColor" d="M4 0h2v3h1v1h3v2H7v1H6v3H4V7H3V6H0V4h3V3h1Z"/>
+    </symbol>
+    <symbol id="mouse" viewBox="0 0 24 24">
+      <rect x="5" y="2" width="14" height="20" rx="7"/>
+      <path d="M12 2v8H5m7 0h7M7 9V6l3-2v5Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="wheel" viewBox="0 0 24 24">
+      <rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v5"/>
+    </symbol>
+    <symbol id="shake" viewBox="0 0 24 24">
+      <path d="M4 5l-3 3 3 3m16-6 3 3-3 3M2 8h20M8 12l2 10 3-4 5-1Z"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 24 24">
+      <path d="M10 3a9 9 0 1 0 11 11A9 9 0 0 1 10 3Z"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <div class="status panel" data-ui>
+      <span class="portrait" aria-hidden="true"></span>
+      <strong id="name"></strong>
+      <span id="state"></span>
+    </div>
+    <nav aria-label="演示工具" data-ui>
+      <button class="panel" id="mute" aria-label="音效">
+        <svg class="icon" aria-hidden="true"><use href="#volume"/></svg>
+      </button>
+      <button class="panel" data-open="guide" aria-label="玩法">
+        <svg class="icon" aria-hidden="true"><use href="#gamepad"/></svg><span>玩法</span>
+      </button>
+      <button class="panel dark" data-open="embed" aria-label="接入代码">
+        <svg class="icon" aria-hidden="true"><use href="#brackets"/></svg><span>接入代码</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="scene">
+    <div class="intro">
+      <h1>
+        <svg class="star large" aria-hidden="true"><use href="#star"/></svg>
+        <svg class="star small" aria-hidden="true"><use href="#star"/></svg>
+        <img src="demo-assets/title.svg" alt="Cat Cursor" draggable="false">
+        <svg class="heart" aria-hidden="true"><use href="#heart"/></svg>
+        <svg class="star right" aria-hidden="true"><use href="#star"/></svg>
+      </h1>
+      <p><span class="desktop">移动鼠标</span><span class="touch">轻触或滑动屏幕</span>，让<span id="buddy"></span>跟着你</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="panel dock" data-ui>
+      <div id="coats" data-key="coat" role="group" aria-label="选择伙伴"></div>
+      <div class="tools">
+        <button data-act="meow" title="叫一声">
+          <svg class="portrait" viewBox="0 0 18 18" aria-hidden="true">
+            <path fill="currentColor" d="M2 1h14v1h1v1h1v9h-1v1h-1v1h-7v1H8v1H7v1H4v-3H2v-1H1v-1H0V3h1V2h1Z"/>
+            <path fill="#fff5e8" d="M2 2h14v1h1v8h-1v1H8v1H7v1H6v1H5v-3H2v-1H1V3h1Z"/>
+            <use href="#heart" x="4" y="3" width="10" height="9"/>
+          </svg>叫一声
+        </button>
+        <button data-open="pointer"><span class="portrait"></span>指针</button>
+        <button data-open="settings"><span class="portrait"></span>设置</button>
+      </div>
+    </div>
+    <ul class="tips desktop">
+      <li><svg class="icon"><use href="#mouse"/></svg>点击拍爪</li>
+      <li><svg class="icon"><use href="#wheel"/></svg>滚轮翻滚</li>
+      <li><svg class="icon"><use href="#shake"/></svg>晃动转圈</li>
+      <li><svg class="icon"><use href="#moon"/></svg>静止入睡</li>
+    </ul>
+  </footer>
+
+  <dialog id="guide" class="panel" aria-labelledby="guide-title" data-ui>
+    <h2 id="guide-title">和小伙伴一起玩</h2>
+    <dl>
+      <dt>移动鼠标</dt><dd>近处走，远处跑。停下后坐一会儿，再趴下睡觉。</dd>
+      <dt>点击鼠标</dt><dd>左键拍左爪，右键或 Ctrl + 左键拍右爪，中键拍双爪。</dd>
+      <dt>滚动滚轮</dt><dd>翻个跟头，持续滚动就能连翻。</dd>
+      <dt>来回晃动</dt><dd>轻晃会转圈，甩得太快会摔倒。</dd>
+      <dt>触摸屏幕</dt><dd>在这张演示页上，轻点可以拍爪，拖动可以带它散步。</dd>
+    </dl>
+    <p class="note">最近的动作</p>
+    <div id="log"></div>
+    <div class="actions">
+      <button data-act="roll">翻跟头</button>
+      <button data-act="purr360">转个圈</button>
+    </div>
+  </dialog>
+
+  <dialog id="pointer" class="panel" aria-labelledby="pointer-title" data-ui>
+    <h2 id="pointer-title">指针样式</h2>
+    <div id="pointers" data-key="pointer" class="choices"></div>
+    <h3>系统指针</h3>
+    <div data-key="cursor" class="choices">
+      <button data-value="hide">隐藏</button>
+      <button data-value="keep">保留</button>
+    </div>
+    <p class="note" id="cursor-note"></p>
+  </dialog>
+
+  <dialog id="settings" class="panel" aria-labelledby="settings-title" data-ui>
+    <h2 id="settings-title">伙伴设置</h2>
+    <h3>伙伴大小</h3>
+    <div data-key="scale" class="choices">
+      <button data-value="0.75">0.75×</button>
+      <button data-value="1">1×</button>
+      <button data-value="1.5">1.5×</button>
+      <button data-value="2">2×</button>
+    </div>
+    <h3>互动音效</h3>
+    <div data-key="sound" class="choices">
+      <button data-value="on">全部开启</button>
+      <button data-value="no-sleep">关闭呼噜声</button>
+      <button data-value="off">静音</button>
+    </div>
+    <p class="note">浏览器会记住上次选择的指针样式和音效。</p>
+    <div class="actions">
+      <button data-act="reset">恢复插件默认值</button>
+    </div>
+  </dialog>
+
+  <dialog id="embed" class="panel" aria-labelledby="embed-title" data-ui>
+    <h2 id="embed-title">接入代码</h2>
+    <p>将两个 JS 文件放在网页同目录，把以下代码粘贴到 <code>&lt;/body&gt;</code> 前。如果不需要音效，可省略第一行。</p>
+    <pre><code id="tag"></code></pre>
+    <button class="dark" id="copy" aria-live="polite">复制代码</button>
+    <details>
+      <summary>参数与默认值</summary>
+      <p>主脚本加载时读取这些属性。浏览器中已保存的指针样式和音效设置会优先使用。</p>
+      <dl>
+        <dt>data-cat-cursor</dt><dd>系统指针默认隐藏（hide），keep 可保留。</dd>
+        <dt>data-cat-pointer</dt><dd>指针默认 dots，可选 <span id="pointer-list"></span>。</dd>
+        <dt>data-cat-coat</dt><dd>伙伴默认 black，可选 <span id="coat-list"></span>。</dd>
+        <dt>data-cat-scale</dt><dd>缩放倍数为正数，插件默认 1。</dd>
+        <dt>data-cat-sound</dt><dd>默认 on，no-sleep 关闭呼噜声，off 静音。</dd>
+      </dl>
+    </details>
+    <p class="note">原动画与音效来自 <a href="https://cat-cursor-xi.vercel.app/" target="_blank" rel="noopener">@bitan_builds</a>，使用前请确认授权。</p>
+  </dialog>
+  <template id="dismiss">
+    <button class="close" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+  </template>
+  <script src="black-cat-cursor-audio.js"></script>
+  <script src="black-cat-cursor.js" data-cat-scale="1.5"></script>
+  <script src="demo-assets/portraits.js"></script>
+  <script src="demo-assets/playground.js"></script>
+</body>
+</html>
