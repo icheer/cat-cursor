@@ -1,28 +1,32 @@
 # Cat Cursor
 
-一只跟着鼠标跑的小黑猫。点一下鼠标，它会伸爪去拍。滚一下滚轮，它就翻个跟头。把鼠标放着不动，它会坐下，过一会儿蜷起来睡觉。
+**English** · [简体中文](README.zh-CN.md)
 
-![黑猫眯着眼睛打招呼，前爪旁有一颗粉色毛线球，底栏可以切换伙伴和指针](demo-assets/preview.jpg)
+A little black cat chases your cursor. Click and it takes a swipe. Scroll and it does a somersault. Leave the mouse still and it sits down, then curls up for a nap.
 
-## 本地试玩
+![A black cat squints and waves beside a pink ball of yarn. The toolbar below lets you switch pets and pointer styles.](demo-assets/preview.jpg)
 
-下载整个仓库，双击 [demo.html](demo.html) 就能离线玩，无需安装依赖或启动服务器。
+## Try it locally
 
-- **换个伙伴**　点击底栏头像切换动物，点「叫一声」听听它的声音。
-- **试试动作**　轻轻来回晃动鼠标，它会转圈。甩得太快，它可能会摔倒。右上角「玩法」里还能查看最近的动作。
-- **调整手感**　在「指针」里换成激光点或毛线球，在「设置」里调整伙伴大小，也可以单独关掉睡觉时的呼噜声。
+Download the whole repository and double-click [demo.html](demo.html) to play offline. You don't need to install anything or start a server.
 
-手机上可以轻点草地让伙伴拍爪，拖动手指带它散步。触控和工具栏由演示页提供，单独引入脚本时只响应鼠标与滚轮。
+The demo controls are in Chinese. Here's what to try first.
 
-## 在自己的页面里使用
+- **Pick a pet.** Click a portrait in the bottom toolbar, then click **叫一声** to hear your pet.
+- **Try a trick.** Wiggle the mouse gently from side to side to make your pet spin. Move too fast and it might trip. Open **玩法** (How to play) in the top right to see its recent moves.
+- **Customize the chase.** Open **指针** (Pointer) to switch to a laser dot or a ball of yarn. Under **设置** (Settings), you can resize your pet or turn off just the purring while it sleeps.
 
-把 [black-cat-cursor.js](black-cat-cursor.js) 放到 HTML 文件旁边，在 `<head>` 里加一行。脚本会自动创建画布并启动动画。
+On a phone, tap the grass to make your pet swipe or drag your finger to take it for a walk. The demo page provides touch controls and the toolbar. The standalone script responds only to mouse and scroll wheel input.
+
+## Add Cat Cursor to your page
+
+Place [black-cat-cursor.js](black-cat-cursor.js) next to your HTML file and add this line to `<head>`. The script creates a canvas and starts the animation automatically.
 
 ```html
 <script defer src="./black-cat-cursor.js"></script>
 ```
 
-想要音效，再复制 [black-cat-cursor-audio.js](black-cat-cursor-audio.js)。下面的例子用毛线球逗橘猫，保留互动音效，关掉呼噜声。
+For sound effects, copy [black-cat-cursor-audio.js](black-cat-cursor-audio.js) to the same folder. In this example, an orange cat chases a ball of yarn. You'll hear the sound effects as you play, but the cat sleeps quietly.
 
 ```html
 <script defer src="./black-cat-cursor-audio.js"></script>
@@ -32,27 +36,27 @@
   data-cat-sound="no-sleep"></script>
 ```
 
-建议保留 `defer`。浏览器下载脚本时可以继续解析 HTML，等页面解析完成后再按标签顺序执行脚本。两个文件通过全局作用域共享音效数据，请使用普通 `<script>` 标签。
+Keep `defer` so the browser can download the scripts while it parses the HTML and run them in order once parsing finishes. Use classic `<script>` tags because the two files share audio data through the global scope.
 
-也可以在演示页调好效果，点右上角的 **「接入代码」** 复制对应标签。无需复制 `demo-assets/`。
+You can also configure your pet in the demo and click **接入代码** (Embed code) in the top right to copy the script tags. You can skip the `demo-assets/` folder.
 
-### 初始设置
+### Initial settings
 
-以下属性写在主脚本的 `<script>` 标签上。
+Set these attributes on the `<script>` tag that loads `black-cat-cursor.js`.
 
-| 属性 | 默认值 | 可选值 |
+| Attribute | Default | Options |
 | --- | --- | --- |
-| `data-cat-coat` | `black` | 黑猫 `black`、橘猫 `orange`、小狗 `dog`、巴哥犬 `pug`、腊肠犬 `dachshund`、仓鼠 `hamster`、兔子 `rabbit` |
-| `data-cat-scale` | `1` | 正数，如 `0.75`、`1.5`、`2`。演示页在大窗口下使用 `1.5` |
-| `data-cat-pointer` | `dots` | 灰点 `dots`、激光 `laser`、箭头 `arrow`、圆环 `ring`、十字 `cross`、毛线球 `yarn`、系统指针 `default` |
-| `data-cat-cursor` | `hide` | 使用自定义指针时，`hide` 隐藏系统指针，`keep` 同时显示两种指针 |
-| `data-cat-sound` | `on` | `on` 全部开启，`no-sleep` 关闭呼噜声，`off` 静音 |
+| `data-cat-coat` | `black` | Black cat (`black`), orange cat (`orange`), `dog`, `pug`, `dachshund`, `hamster`, `rabbit` |
+| `data-cat-scale` | `1` | Any positive number, such as `0.75`, `1.5`, or `2`. The demo uses `1.5` on large screens. |
+| `data-cat-pointer` | `dots` | Gray dots (`dots`), laser dot (`laser`), `arrow`, `ring`, `cross`, ball of yarn (`yarn`), system cursor (`default`) |
+| `data-cat-cursor` | `hide` | With a custom pointer, `hide` hides the system cursor and `keep` shows both. |
+| `data-cat-sound` | `on` | `on` enables all sounds, `no-sleep` disables purring during sleep, and `off` mutes everything. |
 
-只想让小动物跟着原来的鼠标箭头走，把 `data-cat-pointer` 设为 `default` 即可。
+To have your pet follow the regular system cursor, set `data-cat-pointer` to `default`.
 
-### 运行时控制
+### Runtime controls
 
-主脚本执行后，可以通过 `window.BlackCatCursor` 修改设置或监听动作。如果把下面的代码写在内联脚本中，请等到 `DOMContentLoaded` 事件触发后再运行。
+Once the main script has run, use `window.BlackCatCursor` to change settings or listen for events. If you put this code in an inline script, wait for `DOMContentLoaded` before running it.
 
 ```js
 const pet = window.BlackCatCursor;
@@ -60,19 +64,19 @@ const pet = window.BlackCatCursor;
 pet.setCoat("rabbit");
 pet.setScale(1.5);
 pet.setPointer("laser");
-pet.setCursor(true);    // 使用自定义指针时隐藏系统指针
+pet.setCursor(true);    // Hide the system cursor when using a custom pointer
 pet.sound("no-sleep");
-pet.meow(true);         // 让当前伙伴大声叫一下
+pet.meow(true);         // Make the current pet call out loudly
 
 console.log(pet.settings());
 pet.cat.on("state", ({ prev, state }) => console.log(prev, "→", state));
 pet.cat.on("hit", ({ side, x, y }) => console.log(side, x, y));
 ```
 
-**改了标签却没生效？** `setPointer()` 和 `sound()` 会把选择保存在浏览器的 `localStorage` 中，下次加载时优先使用。要重新读取标签里的值，清除 `cat-cursor-pointer` 和 `cat-cursor-sound` 后刷新页面。
+**Changed the attributes but still seeing the old settings?** `setPointer()` and `sound()` save your choices in the browser's `localStorage`. Saved values take precedence on subsequent visits. To use the script attributes again, remove `cat-cursor-pointer` and `cat-cursor-sound` from `localStorage` and reload the page.
 
-## 来源与授权
+## Credits and permissions
 
-小动物的动画、动作控制和音效来自 [@bitan_builds](https://x.com/bitan_builds) 的 [Cat Cursor](https://cat-cursor-xi.vercel.app/)。这个私人仓库用于个人学习和试玩，另行编写了网页接入代码和草地演示页。
+The pet animations, movement logic, and sound effects come from [Cat Cursor](https://cat-cursor-xi.vercel.app/) by [@bitan_builds](https://x.com/bitan_builds). This private repository is for personal study and experimentation. The code for embedding Cat Cursor in a web page and the meadow demo were written separately for this project.
 
-本仓库未附带原作的开源许可证，也没有记录表明已获得再分发授权。如需公开发布、分发或商用，请先向原作者确认授权范围。
+This repository includes no open-source license for the original work and has no record of permission to redistribute it. Check with the original creator before publishing, distributing, or using it commercially.
