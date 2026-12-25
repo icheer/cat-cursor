@@ -47,8 +47,9 @@ button:focus-visible, summary:focus-visible, a:focus-visible {
   outline-offset: 3px;
 }
 #cat-cursor { z-index: 1 !important; }
-html [data-ui], html [data-ui] * { cursor: auto !important; }
-html [data-ui] :is(button, a, summary), html [data-ui] button *, html button[data-ui] {
+/* The plugin injects html.cat-cursor * after this sheet. UI events never reach its canvas. */
+html body [data-ui], html body [data-ui] * { cursor: auto !important; }
+html body [data-ui] :is(button, a, summary), html body [data-ui] button * {
   cursor: pointer !important;
 }
 .panel {
@@ -224,7 +225,10 @@ dialog.panel {
   font-size: 15px;
   user-select: text;
 }
-dialog::backdrop { background: oklch(21% .064 310 / .48); }
+dialog::backdrop {
+  background: oklch(21% .064 310 / .48);
+  cursor: default;
+}
 dialog h2 { margin: 0 0 20px; font-size: 22px; }
 dialog h3 { font-size: 16px; margin: 20px 0 10px; }
 dialog .close {

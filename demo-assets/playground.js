@@ -7,10 +7,10 @@
     dachshund: "腊肠犬", hamster: "仓鼠", rabbit: "兔子",
   };
   const pointers = {
-    default: ["系统", '<path d="M6 3v17l5-5 4 7 3-2-4-7h6Z" fill="#392644"/>'],
+    default: ["系统", '<path d="M6 3v17l5-5 4 7 3-2-4-7h6Z" stroke="#392644" stroke-width="2" fill="ivory"/>'],
     dots: ["灰点", '<g fill="#514952"><circle cx="12" cy="12" r="10" opacity=".16"/><circle cx="12" cy="12" r="7" opacity=".25"/><circle cx="12" cy="12" r="5" opacity=".6"/></g>'],
     laser: ["激光", '<g fill="#ff243f"><circle cx="12" cy="12" r="10" opacity=".16"/><circle cx="12" cy="12" r="6" opacity=".3"/><circle cx="12" cy="12" r="3"/></g>'],
-    arrow: ["箭头", '<path d="M6 3v17l5-5 4 7 3-2-4-7h6Z" stroke="#392644" stroke-width="2" fill="ivory"/>'],
+    arrow: ["箭头", '<path d="M6 3v17l5-5 4 7 3-2-4-7h6Z" fill="#392644"/>'],
     ring: ["圆环", '<circle cx="12" cy="12" r="8" stroke="#392644" stroke-width="2.5" fill="none"/>'],
     cross: ["十字", '<path d="M12 2v7m0 6v7M2 12h7m6 0h7" stroke="#392644" stroke-width="2.5"/>'],
     yarn: ["毛线球", '<g stroke="#b9762a" stroke-width="1.5"><circle cx="12" cy="12" r="9" fill="#f7ad47"/><path d="M4 9q10 0 14 9M8 5q10 2 13 9M5 18l5-7m-2 9 6-7" fill="none"/></g>'],
