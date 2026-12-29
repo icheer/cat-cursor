@@ -8,7 +8,7 @@ A little black cat chases your cursor. Click and it takes a swipe. Scroll and it
 
 ## Try it locally
 
-Download the whole repository and double-click [demo.html](demo.html) to play offline. You don't need to install anything or start a server.
+Download the whole repository and double-click [index.html](index.html) to play offline. You don't need to install anything or start a server.
 
 The demo opens in Simplified Chinese if your browser’s preferred language is Chinese. Otherwise, it opens in English.
 
@@ -23,20 +23,20 @@ On a phone, tap the grass to make your pet swipe or drag your finger to take it 
 Place [black-cat-cursor.js](black-cat-cursor.js) next to your HTML file and add this line to `<head>`. The script creates a canvas and starts the animation automatically.
 
 ```html
-<script defer src="./black-cat-cursor.js"></script>
+<script defer fetchpriority="low" src="./black-cat-cursor.js"></script>
 ```
 
 For sound effects, copy [black-cat-cursor-audio.js](black-cat-cursor-audio.js) to the same folder. In this example, an orange cat chases a ball of yarn. You'll hear the sound effects as you play, but the cat sleeps quietly.
 
 ```html
-<script defer src="./black-cat-cursor-audio.js"></script>
-<script defer src="./black-cat-cursor.js"
+<script defer fetchpriority="low" src="./black-cat-cursor-audio.js"></script>
+<script defer fetchpriority="low" src="./black-cat-cursor.js"
   data-cat-coat="orange"
   data-cat-pointer="yarn"
   data-cat-sound="no-sleep"></script>
 ```
 
-Keep `defer` so the browser can download the scripts while it parses the HTML and run them in order once parsing finishes. Use classic `<script>` tags because the two files share audio data through the global scope.
+`defer` lets the browser download the scripts while parsing the HTML and run them in order after parsing finishes. `fetchpriority="low"` asks the browser to give these downloads a lower priority. Downloads can still start before the page finishes loading. Use classic `<script>` tags because the two files share audio data through the global scope.
 
 You can also configure your pet in the demo and click **Embed code** in the top right to copy the script tags. You can skip the `demo-assets/` folder.
 

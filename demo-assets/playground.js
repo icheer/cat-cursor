@@ -132,8 +132,8 @@
     $("#mute").title = muted ? messages.unmute : messages.mute;
     $("#mute use").setAttribute("href", muted ? "#muted" : "#volume");
     $("#cursor-note").textContent = s.pointer === "default" ? messages.system : messages.keep;
-    $("#tag").textContent = '<script defer src="black-cat-cursor-audio.js"></script>\n' +
-      '<script defer src="black-cat-cursor.js"\n' +
+    $("#tag").textContent = '<script defer fetchpriority="low" src="black-cat-cursor-audio.js"></script>\n' +
+      '<script defer fetchpriority="low" src="black-cat-cursor.js"\n' +
       Object.entries(values).map(([key, value]) => `  data-cat-${key}="${value}"`).join("\n") +
       '></script>';
   }

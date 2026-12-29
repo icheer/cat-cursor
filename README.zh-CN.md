@@ -8,7 +8,7 @@
 
 ## 本地试玩
 
-下载整个仓库，双击 [demo.html](demo.html) 就能离线玩，无需安装依赖或启动服务器。浏览器首选语言为中文时，演示页显示简体中文，其他语言默认显示英文。
+下载整个仓库，双击 [index.html](index.html) 就能离线玩，无需安装依赖或启动服务器。浏览器首选语言为中文时，演示页显示简体中文，其他语言默认显示英文。
 
 - **换个伙伴**　点击底栏头像切换动物，点「叫一声」听听它的声音。
 - **试试动作**　轻轻来回晃动鼠标，它会转圈。甩得太快，它可能会摔倒。右上角「玩法」里还能查看最近的动作。
@@ -21,20 +21,20 @@
 把 [black-cat-cursor.js](black-cat-cursor.js) 放到 HTML 文件旁边，在 `<head>` 里加一行。脚本会自动创建画布并启动动画。
 
 ```html
-<script defer src="./black-cat-cursor.js"></script>
+<script defer fetchpriority="low" src="./black-cat-cursor.js"></script>
 ```
 
 想要音效，再复制 [black-cat-cursor-audio.js](black-cat-cursor-audio.js)。下面的例子用毛线球逗橘猫，保留互动音效，关掉呼噜声。
 
 ```html
-<script defer src="./black-cat-cursor-audio.js"></script>
-<script defer src="./black-cat-cursor.js"
+<script defer fetchpriority="low" src="./black-cat-cursor-audio.js"></script>
+<script defer fetchpriority="low" src="./black-cat-cursor.js"
   data-cat-coat="orange"
   data-cat-pointer="yarn"
   data-cat-sound="no-sleep"></script>
 ```
 
-建议保留 `defer`。浏览器下载脚本时可以继续解析 HTML，等页面解析完成后再按标签顺序执行脚本。两个文件通过全局作用域共享音效数据，请使用普通 `<script>` 标签。
+使用 `defer` 时，浏览器可以边下载脚本边解析 HTML，解析完成后再按标签顺序执行脚本。`fetchpriority="low"` 提示浏览器降低脚本的下载优先级，脚本仍可能在页面加载完成前开始下载。两个文件通过全局作用域共享音效数据，请使用普通 `<script>` 标签。
 
 也可以在演示页调好效果，点右上角的 **「接入代码」** 复制对应标签。无需复制 `demo-assets/`。
 
