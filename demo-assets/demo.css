@@ -29,7 +29,7 @@ body {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-button {
+button, a[download] {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -49,7 +49,7 @@ button:focus-visible, summary:focus-visible, a:focus-visible {
 #cat-cursor { z-index: 1 !important; }
 /* The plugin injects html.cat-cursor * after this sheet. UI events never reach its canvas. */
 html body [data-ui], html body [data-ui] * { cursor: auto !important; }
-html body [data-ui] :is(button, a, summary), html body [data-ui] button * {
+html body [data-ui] :is(button, a, summary), html body [data-ui] :is(button, a) * {
   cursor: pointer !important;
 }
 .panel {
@@ -206,7 +206,7 @@ body::before {
 .touch { display: none; }
 @media (hover: hover) {
   nav button:hover { transform: translateY(-3px); }
-  .dock button:hover, dialog button:hover { background-color: oklch(92% .07 48); }
+  .dock button:hover, dialog button:hover, a[download]:hover { background-color: oklch(92% .07 48); }
   .dock button[aria-pressed="true"]:hover { background-color: var(--pink); }
   .dock button:hover .portrait { transform: translateY(-3px); }
   .portrait { transition: transform .23s var(--ease); }
@@ -251,7 +251,7 @@ dd { margin: 0; color: var(--muted); }
 #log { margin-top: 5px; font-weight: 700; }
 .actions, .choices { display: flex; gap: 8px; }
 .actions { margin: 22px 0 4px; }
-.actions button, .choices button, #copy {
+.actions :is(button, a), .choices button, #copy {
   flex: 1;
   min-height: 44px;
   font-size: 14px;
@@ -264,6 +264,7 @@ dd { margin: 0; color: var(--muted); }
 #pointers button { padding: 4px 0 8px; flex-direction: column; gap: 0; }
 #pointers svg, #pointers canvas { width: 32px; height: 32px; }
 #pointers svg { padding: 4px; }
+a[download] { text-decoration: none; gap: 5px; }
 #copy { width: 100%; }
 pre {
   overflow-x: auto;
@@ -327,8 +328,11 @@ a { color: inherit; }
   .tools .portrait { width: 22px; }
   dialog.panel { padding: 20px 16px; }
   dialog .close { top: 14px; right: 10px; }
-  .choices button, .actions button { font-size: 13px; }
+  .choices button, .actions :is(button, a) { font-size: 13px; }
   pre { font-size: 12px; padding: 10px; }
+}
+@media (max-width: 380px) {
+  html:lang(en) a[download] .icon { display: none; }
 }
 @media (max-width: 350px) {
   .status strong { display: none; }
