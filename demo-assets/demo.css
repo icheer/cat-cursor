@@ -16,7 +16,7 @@ body {
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background: oklch(87% .14 122) url(meadow.png) center / 100% 100% no-repeat;
+  background: oklch(87% .14 122) url(meadow.webp) center / 100% 100% no-repeat;
   user-select: none;
 }
 .symbols { position: absolute; width: 0; height: 0; }
@@ -286,7 +286,7 @@ a { color: inherit; }
   .intro { width: min(62vw, 72vh); }
 }
 @media (orientation: portrait) {
-  body { background-image: url(meadow-portrait.png); }
+  body { background-image: url(meadow-portrait.webp); }
 }
 @media (max-width: 760px) {
   :root { --gutter: 14px; }
